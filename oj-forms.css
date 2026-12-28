@@ -1,0 +1,203 @@
+/* Shared tap-to-select forms for Operation Jericho */
+.oj-form-shell{
+  background:var(--card,#fff);
+  border:1px solid var(--line,#d3cbb6);
+  border-top:5px solid var(--gold,#c8922e);
+  padding:28px 24px 32px;
+  text-align:left;
+  color:var(--ink,#141414);
+}
+.oj-form-shell h2,.oj-form-shell h1{
+  font-family:"Oswald","Arial Narrow",sans-serif;
+  font-weight:600;
+  margin:0 0 10px;
+  line-height:1.12;
+  color:#101010;
+}
+.oj-form-shell .oj-sub{
+  margin:0 0 22px;
+  color:var(--ink-soft,#3f3a30);
+  font-size:17px;
+  line-height:1.55;
+}
+.oj-form{display:grid;gap:22px}
+.oj-field{display:flex;flex-direction:column;gap:8px}
+.oj-field label,.oj-q-label{
+  font-weight:700;
+  font-size:16px;
+  line-height:1.35;
+  color:var(--ink,#141414);
+}
+.oj-q-label .req,.oj-field label .req{color:#b3372a}
+.oj-hint{margin:0;font-size:14px;color:var(--muted,#6f6a5c);font-weight:500}
+.oj-field input[type="text"],
+.oj-field input[type="tel"],
+.oj-field input[type="email"]{
+  font:inherit;
+  font-size:16.5px;
+  min-height:52px;
+  padding:13px 15px;
+  border:1.5px solid var(--line,#d3cbb6);
+  border-radius:4px;
+  background:#fff;
+  color:var(--ink,#141414);
+  width:100%;
+}
+.oj-field input:focus{
+  outline:3px solid var(--gold,#c8922e);
+  outline-offset:2px;
+}
+.oj-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.oj-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:52px;
+  padding:10px 16px;
+  border-radius:999px;
+  border:2px solid var(--line,#d3cbb6);
+  background:#fff;
+  color:var(--ink,#141414);
+  font:inherit;
+  font-weight:700;
+  font-size:15.5px;
+  line-height:1.25;
+  cursor:pointer;
+  text-align:left;
+  max-width:100%;
+}
+.oj-pill:hover{border-color:var(--gold,#c8922e)}
+.oj-pill[aria-pressed="true"],
+.oj-pill.is-on{
+  background:var(--olive,#4c5e3a);
+  border-color:var(--olive,#4c5e3a);
+  color:#fff;
+}
+.oj-pill .oj-letter{
+  flex:none;
+  width:28px;height:28px;
+  border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--gold,#c8922e);
+  color:#221806;
+  font-family:"Oswald",sans-serif;
+  font-weight:700;
+  font-size:14px;
+}
+.oj-pill[aria-pressed="true"] .oj-letter,
+.oj-pill.is-on .oj-letter{
+  background:#fff;
+  color:var(--olive-deep,#43522f);
+}
+.oj-yesno{display:flex;flex-wrap:wrap;gap:10px}
+.oj-yesno .oj-pill{min-width:120px;justify-content:center;border-radius:10px}
+.oj-section{
+  margin:8px 0 0;
+  padding-top:8px;
+}
+.oj-section h3{
+  font-family:"Oswald",sans-serif;
+  font-size:20px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gold-dark,#a9781f);
+  margin:0 0 16px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--gold,#c8922e);
+}
+.oj-error{
+  display:none;
+  margin:0;
+  color:#9c2b22;
+  font-weight:700;
+  font-size:14.5px;
+}
+.oj-field.is-invalid .oj-error,
+.oj-question.is-invalid .oj-error{display:block}
+.oj-field.is-invalid input{border-color:#9c2b22}
+.oj-hp{
+  position:absolute !important;
+  left:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+}
+.oj-submit{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:56px;padding:14px 32px;border-radius:4px;
+  font-family:"Oswald",sans-serif;font-weight:700;font-size:18px;letter-spacing:.08em;
+  background:var(--gold,#c8922e);color:#fff;border:2px solid var(--gold,#c8922e);
+  cursor:pointer;width:100%;
+}
+.oj-submit:hover{background:var(--gold-dark,#a9781f);border-color:var(--gold-dark,#a9781f)}
+.oj-submit[disabled]{opacity:.7;cursor:wait}
+.oj-status{
+  margin:0;
+  padding:16px 18px;
+  border-radius:6px;
+  font-weight:600;
+  line-height:1.5;
+}
+.oj-status.ok{background:#e7efe0;color:#2c3d22;border:1px solid #b7c9a6}
+.oj-status.warn{background:#fff6e4;color:#4a3508;border:1px solid #e2c98a}
+.oj-status.err{background:#fdecea;color:#7a241c;border:1px solid #e3b2ad}
+.oj-status a{color:inherit;font-weight:800}
+.oj-crisis-note{margin:8px 0 0;font-size:14.5px;font-weight:600;color:var(--ink-soft,#3f3a30)}
+.oj-more{
+  margin:16px 0 0;
+  font-size:14.5px;
+  color:var(--muted,#6f6a5c);
+}
+.oj-more a{color:var(--gold-dark,#a9781f);font-weight:700}
+.oj-crisis-banner{
+  margin-top:12px;
+  padding:16px 16px 14px;
+  background:#7a1f16;
+  color:#fff;
+  border-radius:8px;
+  font-weight:700;
+  line-height:1.5;
+}
+.oj-crisis-banner a{
+  color:#ffe08a;
+  font-weight:800;
+  text-decoration:underline;
+}
+.oj-crisis-banner[hidden]{display:none}
+.kiss-form-section{background:var(--cream-band,#eae5d7);padding:36px 0 48px}
+.kiss-form-section .wrap{max-width:760px}
+.kiss-band .kiss-form-jump{margin-top:18px}
+@media (max-width:560px){
+  .oj-form-shell{padding:22px 16px 26px}
+  .oj-pill{width:100%;border-radius:12px}
+  .oj-yesno .oj-pill{width:auto;flex:1 1 120px}
+}
+
+/* Digital card embedded KISS panel */
+.bc-kiss-panel{
+  margin-top:18px;
+  text-align:left;
+  background:#f6f3ea;
+  color:#141414;
+  border-radius:12px;
+  padding:16px 14px 18px;
+}
+.bc-kiss-panel[hidden]{display:none}
+.bc-kiss-panel .oj-form-shell{
+  border:0;
+  padding:0;
+  background:transparent;
+}
+.bc-kiss-panel .oj-form-shell h2{font-size:26px}
+.bc-kiss-actions{display:grid;gap:10px;margin-top:12px}
+.bc-kiss-open{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:10px 14px;border-radius:10px;
+  background:transparent;color:#f6f3ea;border:1.5px solid rgba(246,243,234,.45);
+  font-weight:700;text-decoration:none;
+}
+.bc-kiss-open:hover{background:rgba(255,255,255,.12)}
