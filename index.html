@@ -428,7 +428,10 @@
   }
   .card-index-links a:hover{border-color:var(--gold);color:var(--gold-dark)}
   @media (max-width:480px){.biz-card{padding:32px 20px 28px}}
+  #kiss-form{scroll-margin-top:calc(var(--header-h) + 20px)}
+  .kiss-home-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 </style>
+<link rel="stylesheet" href="oj-forms.css" />
 </head>
 <body>
 
@@ -461,7 +464,7 @@
       <h1>Rebuilding Lives.</h1>
       <p class="sub">At Operation Jericho, our mission is to restore hope, strengthen resilience, and connect those who have served others with the resources and relationships they need to thrive. Through partnership and support, we remind every veteran and first responder that no one fights alone and no one suffers in silence.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">KISS Form</a>
+        <a class="btn btn-gold" href="#kiss-form">KISS Form</a>
         <a class="btn btn-gold" href="https://www.paypal.com/ncp/payment/6XHYD8V8PYAFN" target="_blank" rel="noopener">Donate Now</a>
         <a class="btn btn-outline" href="#/about">Learn More</a>
       </div>
@@ -469,15 +472,20 @@
     </div>
   </div>
 
-  <section class="kiss-band" aria-label="KISS Form — tell us what resources you need">
+  <section class="kiss-band" aria-label="KISS Form">
     <div class="wrap kiss-inner">
       <div class="kiss-copy">
         <p class="kiss-eyebrow">Need Help? Start Here</p>
         <h2>KISS Form</h2>
-        <p class="kiss-line">Keep It Simple — tell us what resources you need.</p>
-        <p class="kiss-fields">Just four things: your name, email, branch of service, and what resources you need. One click and you're in.</p>
+        <p class="kiss-line">Keep It Simple. Just four things: your name, your phone number or email, your branch of service, and what you need help with.</p>
       </div>
-      <a class="btn btn-kiss" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">Open the KISS Form</a>
+      <a class="btn btn-kiss" href="#kiss-form">Fill out the KISS Form</a>
+    </div>
+  </section>
+
+  <section class="kiss-form-section" id="kiss-form" aria-label="KISS Form">
+    <div class="wrap">
+      <div data-oj-kiss data-from-default="homepage" data-intake-href="/intake"></div>
     </div>
   </section>
 
@@ -535,24 +543,11 @@
     <div class="wrap center">
       <p class="eyebrow on-light">Drop Us a Line!</p>
       <h2>Get In Touch</h2>
-      <form class="form-grid" data-kiss-form action="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" method="get" target="_blank" rel="noopener">
-        <div class="field">
-          <label for="home-name">Name</label>
-          <input id="home-name" name="name" type="text" placeholder="Your name" autocomplete="name" />
-        </div>
-        <div class="field">
-          <label for="home-email">Email <span class="req" aria-hidden="true">*</span></label>
-          <input id="home-email" name="email" type="email" required placeholder="your@email.com" autocomplete="email" />
-        </div>
-        <div class="field full">
-          <label for="home-msg">How can we help?</label>
-          <input id="home-msg" name="message" type="text" placeholder="Tell us how we can help..." />
-        </div>
-        <div class="field">
-          <button class="btn btn-gold" type="submit" style="align-self:flex-start">Send</button>
-        </div>
-      </form>
-      <p class="form-note" data-form-note hidden>Opening our KISS Form in a new tab — please complete it there so your message reaches Operation Jericho.</p>
+      <p class="lede" style="margin:0 auto">Keep It Simple. Tell us how to reach you and what you need help with, and our team will get back to you.</p>
+      <div class="kiss-home-cta">
+        <a class="btn btn-gold" href="#kiss-form">KISS Form</a>
+        <a class="btn btn-outline-dark" href="/intake">Full Intake Form</a>
+      </div>
     </div>
   </section>
 </div>
@@ -1422,26 +1417,11 @@
       </div>
       <div>
         <h2 style="font-size:clamp(28px,4vw,40px)">Send Us a Message</h2>
-        <form data-kiss-form action="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" method="get" target="_blank" rel="noopener">
-          <div class="field" style="margin-bottom:16px">
-            <label for="ct-name">Name</label>
-            <input id="ct-name" name="name" type="text" placeholder="Your name" autocomplete="name" />
-          </div>
-          <div class="field" style="margin-bottom:16px">
-            <label for="ct-email">Email</label>
-            <input id="ct-email" name="email" type="email" placeholder="Your email address" autocomplete="email" />
-          </div>
-          <div class="field" style="margin-bottom:16px">
-            <label for="ct-phone">Phone</label>
-            <input id="ct-phone" name="phone" type="tel" placeholder="Your phone number (optional)" autocomplete="tel" />
-          </div>
-          <div class="field" style="margin-bottom:20px">
-            <label for="ct-msg">Message</label>
-            <textarea id="ct-msg" name="message" rows="5" placeholder="How can we help you?"></textarea>
-          </div>
-          <button class="btn btn-gold" type="submit">Send Message</button>
-        </form>
-        <p class="form-note" data-form-note hidden style="text-align:left;margin-left:0">Opening our KISS Form in a new tab — please complete it there so your message reaches Operation Jericho.</p>
+        <p class="lede" style="margin-bottom:22px">Keep It Simple. Tell us how to reach you and what you need help with, and our team will get back to you.</p>
+        <div class="hero-actions" style="margin-top:0">
+          <a class="btn btn-gold" href="#kiss-form">KISS Form</a>
+          <a class="btn btn-outline-dark" href="/intake">Full Intake Form</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1497,11 +1477,12 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>Visit Our Website<small>Operation Jericho — home page</small></span>
           </a>
-          <!-- KISS FORM: this is the intake questionnaire. Its URL lives in INTAKE_FORM_URL in the script at the bottom of this page — this button picks it up automatically. -->
-          <a class="bc-btn intake-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener" id="intakeBtn">
+          <button class="bc-btn intake-btn" type="button" id="intakeBtn" data-card-kiss="joel" aria-expanded="false" aria-controls="card-kiss-joel">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
             <span>KISS Form<small id="intakeBtnNote">Start here — tell us how we can help</small></span>
-          </a>
+          </button>
+          <a class="bc-kiss-open" href="/kiss?from=card-joel">Open the KISS Form page</a>
+          <div class="bc-kiss-panel" id="card-kiss-joel" hidden></div>
           <a class="bc-btn ghosty text-card-btn" href="sms:" id="textCardBtn" data-slug="joel">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             <span>Send This Card by Text<small>Opens a text message with Joel Ray's contact info</small></span>
@@ -1509,10 +1490,10 @@
         </div>
 
         <div class="bc-qr">
-          <div class="bc-qr-box" id="cardQr" role="img" aria-label="QR code containing Joel Ray Knust's contact card — scan it to save his contact">
+          <div class="bc-qr-box" id="cardQr" role="img" aria-label="QR code linking to https://opjericho.org — scan to visit the Operation Jericho website">
             <span style="color:#3d4740;font-size:13.5px;font-weight:600;text-align:center;line-height:1.45">QR code loads with the page connection</span>
           </div>
-          <p><strong>Scan to Save the Contact</strong>Point a phone camera at the code to add Joel Ray to your contacts — or show it to someone so they can scan the card right off your screen.</p>
+          <p><strong>Scan to visit opjericho.org</strong>Point a phone camera at the code to open the Operation Jericho website. Use Save Contact if you want this director's vCard.</p>
         </div>
       </article>
 
@@ -1541,10 +1522,12 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>Visit Our Website<small>Operation Jericho — home page</small></span>
           </a>
-          <a class="bc-btn intake-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">
+          <button class="bc-btn intake-btn" type="button" data-card-kiss="shane" aria-expanded="false" aria-controls="card-kiss-shane">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
             <span>KISS Form<small>Start here — tell us how we can help</small></span>
-          </a>
+          </button>
+          <a class="bc-kiss-open" href="/kiss?from=card-shane">Open the KISS Form page</a>
+          <div class="bc-kiss-panel" id="card-kiss-shane" hidden></div>
           <a class="bc-btn ghosty text-card-btn" href="sms:" data-slug="shane">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             <span>Send This Card by Text<small>Opens a text message with Shane's contact info</small></span>
@@ -1552,10 +1535,10 @@
         </div>
 
         <div class="bc-qr">
-          <div class="bc-qr-box" id="qr-shane" role="img" aria-label="QR code containing Shane Hawthorne's contact card — scan it to save his contact">
+          <div class="bc-qr-box" id="qr-shane" role="img" aria-label="QR code linking to https://opjericho.org — scan to visit the Operation Jericho website">
             <span style="color:#3d4740;font-size:13.5px;font-weight:600;text-align:center;line-height:1.45">QR code loads with the page connection</span>
           </div>
-          <p><strong>Scan to Save the Contact</strong>Point a phone camera at the code to add Shane to your contacts — or show it to someone so they can scan the card right off your screen.</p>
+          <p><strong>Scan to visit opjericho.org</strong>Point a phone camera at the code to open the Operation Jericho website. Use Save Contact if you want this director's vCard.</p>
         </div>
       </article>
       <article class="biz-card" id="card-charlie" aria-label="Digital business card for Charlie Matula">
@@ -1578,10 +1561,12 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>Visit Our Website<small>Operation Jericho — home page</small></span>
           </a>
-          <a class="bc-btn intake-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">
+          <button class="bc-btn intake-btn" type="button" data-card-kiss="charlie" aria-expanded="false" aria-controls="card-kiss-charlie">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
             <span>KISS Form<small>Start here — tell us how we can help</small></span>
-          </a>
+          </button>
+          <a class="bc-kiss-open" href="/kiss?from=card-charlie">Open the KISS Form page</a>
+          <div class="bc-kiss-panel" id="card-kiss-charlie" hidden></div>
           <a class="bc-btn ghosty text-card-btn" href="sms:" data-slug="charlie">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             <span>Send This Card by Text<small>Opens a text message with Charlie's contact info</small></span>
@@ -1589,10 +1574,10 @@
         </div>
 
         <div class="bc-qr">
-          <div class="bc-qr-box" id="qr-charlie" role="img" aria-label="QR code containing Charlie Matula's contact card — scan it to save his contact">
+          <div class="bc-qr-box" id="qr-charlie" role="img" aria-label="QR code linking to https://opjericho.org — scan to visit the Operation Jericho website">
             <span style="color:#3d4740;font-size:13.5px;font-weight:600;text-align:center;line-height:1.45">QR code loads with the page connection</span>
           </div>
-          <p><strong>Scan to Save the Contact</strong>Point a phone camera at the code to add Charlie to your contacts — or show it to someone so they can scan the card right off your screen.</p>
+          <p><strong>Scan to visit opjericho.org</strong>Point a phone camera at the code to open the Operation Jericho website. Use Save Contact if you want this director's vCard.</p>
         </div>
       </article>
       <article class="biz-card" id="card-pete" aria-label="Digital business card for Pete McMillen">
@@ -1615,10 +1600,12 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>Visit Our Website<small>Operation Jericho — home page</small></span>
           </a>
-          <a class="bc-btn intake-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">
+          <button class="bc-btn intake-btn" type="button" data-card-kiss="pete" aria-expanded="false" aria-controls="card-kiss-pete">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
             <span>KISS Form<small>Start here — tell us how we can help</small></span>
-          </a>
+          </button>
+          <a class="bc-kiss-open" href="/kiss?from=card-pete">Open the KISS Form page</a>
+          <div class="bc-kiss-panel" id="card-kiss-pete" hidden></div>
           <a class="bc-btn ghosty text-card-btn" href="sms:" data-slug="pete">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             <span>Send This Card by Text<small>Opens a text message with Pete's contact info</small></span>
@@ -1626,10 +1613,10 @@
         </div>
 
         <div class="bc-qr">
-          <div class="bc-qr-box" id="qr-pete" role="img" aria-label="QR code containing Pete McMillen's contact card — scan it to save his contact">
+          <div class="bc-qr-box" id="qr-pete" role="img" aria-label="QR code linking to https://opjericho.org — scan to visit the Operation Jericho website">
             <span style="color:#3d4740;font-size:13.5px;font-weight:600;text-align:center;line-height:1.45">QR code loads with the page connection</span>
           </div>
-          <p><strong>Scan to Save the Contact</strong>Point a phone camera at the code to add Pete to your contacts — or show it to someone so they can scan the card right off your screen.</p>
+          <p><strong>Scan to visit opjericho.org</strong>Point a phone camera at the code to open the Operation Jericho website. Use Save Contact if you want this director's vCard.</p>
         </div>
       </article>
       <article class="biz-card" id="card-tye" aria-label="Digital business card for Tye Clark">
@@ -1652,10 +1639,12 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>Visit Our Website<small>Operation Jericho — home page</small></span>
           </a>
-          <a class="bc-btn intake-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">
+          <button class="bc-btn intake-btn" type="button" data-card-kiss="tye" aria-expanded="false" aria-controls="card-kiss-tye">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
             <span>KISS Form<small>Start here — tell us how we can help</small></span>
-          </a>
+          </button>
+          <a class="bc-kiss-open" href="/kiss?from=card-tye">Open the KISS Form page</a>
+          <div class="bc-kiss-panel" id="card-kiss-tye" hidden></div>
           <a class="bc-btn ghosty text-card-btn" href="sms:" data-slug="tye">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             <span>Send This Card by Text<small>Opens a text message with Tye's contact info</small></span>
@@ -1663,10 +1652,10 @@
         </div>
 
         <div class="bc-qr">
-          <div class="bc-qr-box" id="qr-tye" role="img" aria-label="QR code containing Tye Clark's contact card — scan it to save his contact">
+          <div class="bc-qr-box" id="qr-tye" role="img" aria-label="QR code linking to https://opjericho.org — scan to visit the Operation Jericho website">
             <span style="color:#3d4740;font-size:13.5px;font-weight:600;text-align:center;line-height:1.45">QR code loads with the page connection</span>
           </div>
-          <p><strong>Scan to Save the Contact</strong>Point a phone camera at the code to add Tye to your contacts — or show it to someone so they can scan the card right off your screen.</p>
+          <p><strong>Scan to visit opjericho.org</strong>Point a phone camera at the code to open the Operation Jericho website. Use Save Contact if you want this director's vCard.</p>
         </div>
       </article>
       <article class="biz-card" id="card-greg" aria-label="Digital business card for Greg Fleischman">
@@ -1689,10 +1678,12 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>Visit Our Website<small>Operation Jericho — home page</small></span>
           </a>
-          <a class="bc-btn intake-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">
+          <button class="bc-btn intake-btn" type="button" data-card-kiss="greg" aria-expanded="false" aria-controls="card-kiss-greg">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
             <span>KISS Form<small>Start here — tell us how we can help</small></span>
-          </a>
+          </button>
+          <a class="bc-kiss-open" href="/kiss?from=card-greg">Open the KISS Form page</a>
+          <div class="bc-kiss-panel" id="card-kiss-greg" hidden></div>
           <a class="bc-btn ghosty text-card-btn" href="sms:" data-slug="greg">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             <span>Send This Card by Text<small>Opens a text message with Greg's contact info</small></span>
@@ -1700,10 +1691,10 @@
         </div>
 
         <div class="bc-qr">
-          <div class="bc-qr-box" id="qr-greg" role="img" aria-label="QR code containing Greg Fleischman's contact card — scan it to save his contact">
+          <div class="bc-qr-box" id="qr-greg" role="img" aria-label="QR code linking to https://opjericho.org — scan to visit the Operation Jericho website">
             <span style="color:#3d4740;font-size:13.5px;font-weight:600;text-align:center;line-height:1.45">QR code loads with the page connection</span>
           </div>
-          <p><strong>Scan to Save the Contact</strong>Point a phone camera at the code to add Greg to your contacts — or show it to someone so they can scan the card right off your screen.</p>
+          <p><strong>Scan to visit opjericho.org</strong>Point a phone camera at the code to open the Operation Jericho website. Use Save Contact if you want this director's vCard.</p>
         </div>
       </article>
       <article class="biz-card" id="card-phil" aria-label="Digital business card for Phil Wendt">
@@ -1726,10 +1717,12 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>Visit Our Website<small>Operation Jericho — home page</small></span>
           </a>
-          <a class="bc-btn intake-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">
+          <button class="bc-btn intake-btn" type="button" data-card-kiss="phil" aria-expanded="false" aria-controls="card-kiss-phil">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
             <span>KISS Form<small>Start here — tell us how we can help</small></span>
-          </a>
+          </button>
+          <a class="bc-kiss-open" href="/kiss?from=card-phil">Open the KISS Form page</a>
+          <div class="bc-kiss-panel" id="card-kiss-phil" hidden></div>
           <a class="bc-btn ghosty text-card-btn" href="sms:" data-slug="phil">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             <span>Send This Card by Text<small>Opens a text message with Phil's contact info</small></span>
@@ -1737,10 +1730,10 @@
         </div>
 
         <div class="bc-qr">
-          <div class="bc-qr-box" id="qr-phil" role="img" aria-label="QR code containing Phil Wendt's contact card — scan it to save his contact">
+          <div class="bc-qr-box" id="qr-phil" role="img" aria-label="QR code linking to https://opjericho.org — scan to visit the Operation Jericho website">
             <span style="color:#3d4740;font-size:13.5px;font-weight:600;text-align:center;line-height:1.45">QR code loads with the page connection</span>
           </div>
-          <p><strong>Scan to Save the Contact</strong>Point a phone camera at the code to add Phil to your contacts — or show it to someone so they can scan the card right off your screen.</p>
+          <p><strong>Scan to visit opjericho.org</strong>Point a phone camera at the code to open the Operation Jericho website. Use Save Contact if you want this director's vCard.</p>
         </div>
       </article>
       <article class="biz-card" id="card-cory" aria-label="Digital business card for Cory Fullerton">
@@ -1763,10 +1756,12 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>Visit Our Website<small>Operation Jericho — home page</small></span>
           </a>
-          <a class="bc-btn intake-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform" target="_blank" rel="noopener">
+          <button class="bc-btn intake-btn" type="button" data-card-kiss="cory" aria-expanded="false" aria-controls="card-kiss-cory">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
             <span>KISS Form<small>Start here — tell us how we can help</small></span>
-          </a>
+          </button>
+          <a class="bc-kiss-open" href="/kiss?from=card-cory">Open the KISS Form page</a>
+          <div class="bc-kiss-panel" id="card-kiss-cory" hidden></div>
           <a class="bc-btn ghosty text-card-btn" href="sms:" data-slug="cory">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             <span>Send This Card by Text<small>Opens a text message with Cory's contact info</small></span>
@@ -1774,10 +1769,10 @@
         </div>
 
         <div class="bc-qr">
-          <div class="bc-qr-box" id="qr-cory" role="img" aria-label="QR code containing Cory Fullerton's contact card — scan it to save his contact">
+          <div class="bc-qr-box" id="qr-cory" role="img" aria-label="QR code linking to https://opjericho.org — scan to visit the Operation Jericho website">
             <span style="color:#3d4740;font-size:13.5px;font-weight:600;text-align:center;line-height:1.45">QR code loads with the page connection</span>
           </div>
-          <p><strong>Scan to Save the Contact</strong>Point a phone camera at the code to add Cory to your contacts — or show it to someone so they can scan the card right off your screen.</p>
+          <p><strong>Scan to visit opjericho.org</strong>Point a phone camera at the code to open the Operation Jericho website. Use Save Contact if you want this director's vCard.</p>
         </div>
       </article>
 
@@ -1806,6 +1801,8 @@
         <a href="#/gallery">Gallery</a>
         <a href="#/donate">Donate</a>
         <a href="#/contact">Contact</a>
+        <a href="#kiss-form">KISS Form</a>
+        <a href="/intake">Full Intake Form</a>
         <a href="#/cards">Directors' Cards</a>
       </nav>
     </div>
@@ -1836,6 +1833,8 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="intake-config.js"></script>
+<script src="oj-forms.js"></script>
 <script>
   /* ---------- Page routing (Pete's pages, one platform page) ---------- */
   (function(){
@@ -1875,6 +1874,9 @@
       }
       if (h === '#card' || h.indexOf('#card-') === 0 || h === '#cards') {
         return {view:'cards', anchor: h.slice(1)};
+      }
+      if (h === '#kiss-form') {
+        return {view:'home', anchor:'kiss-form'};
       }
       return {view:'home'};
     }
@@ -1922,19 +1924,6 @@
     });
   })();
 
-  /* ---------- Contact forms — submit through to the KISS Form ---------- */
-  (function(){
-    var forms = document.querySelectorAll('form[data-kiss-form]');
-    Array.prototype.forEach.call(forms, function(form){
-      form.addEventListener('submit', function(){
-        /* Do not preventDefault: the form's action opens the KISS Form
-           (Google Form) in a new tab, where the message is actually delivered. */
-        var wrap = form.closest('section');
-        var note = wrap ? wrap.querySelector('[data-form-note]') : null;
-        if (note) note.hidden = false;
-      });
-    });
-  })();
 
   /* ---------- Cookie banner ---------- */
   (function(){
@@ -2107,19 +2096,15 @@
 <script>
 /* ---------- Digital business cards ---------- */
   (function(){
-    /* KISS FORM LINK: the KISS Form is the intake questionnaire. Every card's
-       KISS Form button uses the URL below automatically — nothing else needs
-       to change. */
-    var INTAKE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf4BpjWbt6LIGpem4VLMlXzDWE9MeS_lyfZZiWeAYJJ-4bszA/viewform";
-
     var CARD_BASE_URL = 'https://opjericho.org/';
+    var SITE_QR_URL = 'https://opjericho.org';
 
     var PEOPLE = {
       joel: {
         n: 'Knust;Joel;Ray;;', fn: 'Joel Ray Knust', first: 'Joel Ray',
         title: 'Director of Technology Ecosystems',
         phoneVCard: '+1-936-249-6301', phoneDisplay: '936-249-6301',
-        email: 'joelray@opjericho.org', anchor: '#card',
+        email: 'joelray@opjericho.org', anchor: '#card-joel',
         file: 'Joel-Ray-Knust-Operation-Jericho.vcf', qrId: 'cardQr'
       },
       shane: {
@@ -2209,18 +2194,27 @@
       });
     });
 
-    /* KISS Form buttons — same link on every card */
-    var intakeBtns = document.querySelectorAll('.intake-btn');
-    if (INTAKE_FORM_URL) {
-      Array.prototype.forEach.call(intakeBtns, function(btn){
-        btn.href = INTAKE_FORM_URL;
-        btn.target = '_blank';
-        btn.rel = 'noopener';
+    /* KISS Form buttons — expand the on-card form */
+    var intakeBtns = document.querySelectorAll('[data-card-kiss]');
+    Array.prototype.forEach.call(intakeBtns, function(btn){
+      btn.addEventListener('click', function(){
+        var slug = btn.getAttribute('data-card-kiss');
+        var panel = document.getElementById('card-kiss-' + slug);
+        if (!panel) return;
+        var open = panel.hidden;
+        panel.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && window.OJForms && !panel.getAttribute('data-ready')) {
+          window.OJForms.mountKiss(panel, {
+            uid: 'card-kiss-' + slug,
+            fromValue: 'card-' + slug,
+            intakeHref: '/intake'
+          });
+          panel.setAttribute('data-ready', '1');
+        }
+        if (open) panel.scrollIntoView({behavior:'smooth', block:'nearest'});
       });
-    } else {
-      var notes = document.querySelectorAll('.intake-note');
-      Array.prototype.forEach.call(notes, function(note){ note.hidden = false; });
-    }
+    });
 
     /* Send by text message — prefilled with that person's info and a link to his own card */
     var textBtns = document.querySelectorAll('.text-card-btn');
@@ -2235,7 +2229,7 @@
       btn.href = 'sms:?&body=' + encodeURIComponent(msg);
     });
 
-    /* QR codes — each encodes that person's vCard, so a scan saves his contact */
+    /* QR codes — each encodes the Operation Jericho website */
     if (typeof QRCode !== 'undefined') {
       Object.keys(PEOPLE).forEach(function(slug){
         var p = PEOPLE[slug];
@@ -2243,11 +2237,8 @@
         if (!qrBox) return;
         qrBox.innerHTML = '';
         try {
-          /* qrcodejs mis-encodes text after a non-ASCII character (e.g. an em dash),
-             which can overflow the QR code, so encode ASCII-only text. */
-          var qrText = buildVCard(p).replace(/[\u2012-\u2015]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
           new QRCode(qrBox, {
-            text: qrText,
+            text: SITE_QR_URL,
             width: 148,
             height: 148,
             colorDark: '#1a211c',
@@ -2255,23 +2246,10 @@
             correctLevel: QRCode.CorrectLevel.M
           });
           qrBox.setAttribute('data-qr-ok', '1');
+          qrBox.setAttribute('data-qr-text', SITE_QR_URL);
         } catch (err) {
-          /* Fall back to a link to this director's card so the code still works */
-          try {
-            qrBox.innerHTML = '';
-            new QRCode(qrBox, {
-              text: CARD_BASE_URL + p.anchor,
-              width: 148,
-              height: 148,
-              colorDark: '#1a211c',
-              colorLight: '#ffffff',
-              correctLevel: QRCode.CorrectLevel.M
-            });
-            qrBox.setAttribute('data-qr-ok', 'fallback');
-          } catch (err2) {
-            qrBox.setAttribute('data-qr-ok', '0');
-            if (window.console && console.warn) console.warn('QR code failed for ' + slug, err2);
-          }
+          qrBox.setAttribute('data-qr-ok', '0');
+          if (window.console && console.warn) console.warn('QR code failed for ' + slug, err);
         }
       });
     }
