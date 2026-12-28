@@ -32,7 +32,8 @@
 .oj-hint{margin:0;font-size:14px;color:var(--muted,#6f6a5c);font-weight:500}
 .oj-field input[type="text"],
 .oj-field input[type="tel"],
-.oj-field input[type="email"]{
+.oj-field input[type="email"],
+.oj-field textarea{
   font:inherit;
   font-size:16.5px;
   min-height:52px;
@@ -43,7 +44,13 @@
   color:var(--ink,#141414);
   width:100%;
 }
-.oj-field input:focus{
+.oj-field textarea{
+  min-height:120px;
+  resize:vertical;
+  line-height:1.45;
+}
+.oj-field input:focus,
+.oj-field textarea:focus{
   outline:3px solid var(--gold,#c8922e);
   outline-offset:2px;
 }
@@ -99,6 +106,10 @@
   margin:8px 0 0;
   padding-top:8px;
 }
+.oj-section .oj-field + .oj-field,
+.oj-question + .oj-field{
+  margin-top:16px;
+}
 .oj-section h3{
   font-family:"Oswald",sans-serif;
   font-size:20px;
@@ -118,7 +129,8 @@
 }
 .oj-field.is-invalid .oj-error,
 .oj-question.is-invalid .oj-error{display:block}
-.oj-field.is-invalid input{border-color:#9c2b22}
+.oj-field.is-invalid input,
+.oj-field.is-invalid textarea{border-color:#9c2b22}
 .oj-hp{
   position:absolute !important;
   left:-10000px !important;

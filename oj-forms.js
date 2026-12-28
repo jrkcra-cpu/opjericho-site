@@ -37,6 +37,9 @@
   var THANK_YOU = "Thank you. Someone from Operation Jericho will reach out to you.";
   var CRISIS_LINE = "If you are in crisis right now, call 988 and press 1, or text 838255 (Veterans Crisis Line).";
   var UNCONFIGURED = "This form is being connected to the Operation Jericho tracker. Please email us now and our team will follow up.";
+  var CONTACT_REQUIRED = "Please add your name and a phone number or email so our team can reach you.";
+  var CRISIS_CALL_LABEL = "Crisis Call / Who, What, Where, When, and Why";
+  var CRISIS_CALL_PLACEHOLDER = "Who, What, Where, When, and Why";
 
   function qsFrom(fallback) {
     try {
@@ -151,7 +154,7 @@
     return block;
   }
 
-  function textField(id, name, labelText, type, required, autocomplete) {
+  function textField(id, name, labelText, type, required, autocomplete, placeholder) {
     var field = el("div", { className: "oj-field" });
     var label = el("label", { for: id });
     label.appendChild(document.createTextNode(labelText));
@@ -162,12 +165,49 @@
       type: type || "text",
       autocomplete: autocomplete || "on"
     });
+    if (placeholder) input.setAttribute("placeholder", placeholder);
     if (required) input.required = true;
     field.appendChild(label);
     field.appendChild(input);
-    field.appendChild(el("p", { className: "oj-error", text: "Please fill in this field." }));
+    field.appendChild(el("p", {
+      className: "oj-error",
+      text: required ? CONTACT_REQUIRED : "Please fill in this field."
+    }));
     input.addEventListener("input", function () { setInvalid(field, false); });
     return field;
+  }
+
+  function textareaField(id, name, labelText, placeholder, hint) {
+    var field = el("div", { className: "oj-field" });
+    var label = el("label", { for: id, text: labelText });
+    var input = el("textarea", {
+      id: id,
+      name: name,
+      rows: "4",
+      placeholder: placeholder || ""
+    });
+    field.appendChild(label);
+    if (hint) field.appendChild(el("p", { className: "oj-hint", text: hint }));
+    field.appendChild(input);
+    input.addEventListener("input", function () { setInvalid(field, false); });
+    return field;
+  }
+
+  function fieldValue(form, name) {
+    var input = form.querySelector('[name="' + name + '"]');
+    return input ? String(input.value || "").trim() : "";
+  }
+
+  function markContactInvalid(nameField, contactFields, name, hasContact) {
+    setInvalid(nameField, !name);
+    (contactFields || []).forEach(function (field) {
+      setInvalid(field, !hasContact);
+    });
+  }
+
+  function focusContactProblem(nameInput, contactInput, name, hasContact) {
+    var target = !name ? nameInput : (!hasContact ? contactInput : null);
+    if (target && typeof target.focus === "function") target.focus();
   }
 
   function statusBox() {
@@ -239,14 +279,14 @@
     form.appendChild(textField(uid + "-name", "name", "Name", "text", true, "name"));
     form.appendChild(textField(uid + "-contact", "contact", "Phone number or email", "text", true, "on"));
 
-    var branchQ = questionBlock("Branch of service", true, "Tap one.");
+    var branchQ = questionBlock("Branch of service", false, "Tap one.");
     var branchGroup = makePills(KISS_BRANCHES, false, false);
     branchQ.appendChild(branchGroup);
     form.appendChild(branchQ);
 
     var needsQ = questionBlock(
       "What are your immediate needs for resource navigation from our team?",
-      true,
+      false,
       "Tap all that apply."
     );
     var needsGroup = makePills(KISS_NEEDS, true, false);
@@ -266,19 +306,19 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var nameField = form.querySelector('[name="name"]').closest(".oj-field");
-      var contactField = form.querySelector('[name="contact"]').closest(".oj-field");
-      var name = form.querySelector('[name="name"]').value.trim();
-      var contact = form.querySelector('[name="contact"]').value.trim();
+      var nameInput = form.querySelector('[name="name"]');
+      var contactInput = form.querySelector('[name="contact"]');
+      var nameField = nameInput.closest(".oj-field");
+      var contactField = contactInput.closest(".oj-field");
+      var name = fieldValue(form, "name");
+      var contact = fieldValue(form, "contact");
       var branch = selectedSingle(branchGroup);
       var needs = selectedMulti(needsGroup);
-      var ok = true;
-      setInvalid(nameField, !name); if (!name) ok = false;
-      setInvalid(contactField, !contact); if (!contact) ok = false;
-      setInvalid(branchQ, !branch); if (!branch) ok = false;
-      setInvalid(needsQ, !needs.length); if (!needs.length) ok = false;
-      if (!ok) {
-        showStatus(status, "err", "Please complete the required fields, then tap SUBMIT.");
+      var hasContact = !!contact;
+      markContactInvalid(nameField, [contactField], name, hasContact);
+      if (!name || !hasContact) {
+        showStatus(status, "err", CONTACT_REQUIRED);
+        focusContactProblem(nameInput, contactInput, name, hasContact);
         return;
       }
       var payload = {
@@ -286,7 +326,7 @@
         from: opts.fromValue || qsFrom(opts.fromDefault || "homepage"),
         name: name,
         contact: contact,
-        branch: branch,
+        branch: branch || "",
         needs: needs,
         website: honeypotValue(form)
       };
@@ -336,8 +376,16 @@
 
     var s1 = addSection(form, "SECTION 1 — HOW TO REACH YOU");
     s1.appendChild(textField("in-name", "name", "Name", "text", true, "name"));
-    s1.appendChild(textField("in-phone", "phone", "Phone number", "tel", true, "tel"));
-    s1.appendChild(textField("in-email", "email", "Email", "email", false, "email"));
+    var phoneField = textField("in-phone", "phone", "Phone number", "tel", false, "tel");
+    var emailField = textField("in-email", "email", "Email", "email", false, "email");
+    phoneField.querySelector(".oj-error").textContent = CONTACT_REQUIRED;
+    emailField.querySelector(".oj-error").textContent = CONTACT_REQUIRED;
+    s1.appendChild(phoneField);
+    s1.appendChild(emailField);
+    s1.appendChild(el("p", {
+      className: "oj-hint",
+      text: "Phone number or email is required so our team can reach you."
+    }));
     var bestTime = addSingle(s1, "Best time to reach you", ["Morning", "Afternoon", "Evening", "Anytime"]);
     var preferred = addSingle(s1, "Preferred way to reach you", ["Phone call", "Text message", "Email"]);
 
@@ -365,6 +413,14 @@
     safe.group._onChange = function (value) {
       crisis.hidden = value !== "No";
     };
+    var crisisCall = textareaField(
+      "in-crisis-call",
+      "crisisCall",
+      CRISIS_CALL_LABEL,
+      CRISIS_CALL_PLACEHOLDER,
+      "Optional. Share who is calling, what is happening, where, when, and why."
+    );
+    s3.appendChild(crisisCall);
 
     var s4 = addSection(form, "SECTION 4 — WHAT YOU NEED HELP WITH (tap all that apply)");
     var needs = addMulti(s4, "What are your immediate needs for resource navigation from our team?", INTAKE_NEEDS, false);
@@ -394,8 +450,6 @@
 
     var s8 = addSection(form, "SECTION 8 — PERMISSION TO CONTACT");
     var okContact = addSingle(s8, "May someone from Operation Jericho contact you?", ["Yes", "No"], true);
-    okContact.block.querySelector(".oj-q-label").appendChild(el("span", { className: "req", text: " *", "aria-hidden": "true" }));
-    okContact.block.querySelector(".oj-error").textContent = "Please tap Yes or No.";
 
     form.appendChild(el("button", { className: "oj-submit", type: "submit", text: "SUBMIT" }));
     var status = statusBox();
@@ -404,18 +458,20 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var nameField = form.querySelector('[name="name"]').closest(".oj-field");
-      var phoneField = form.querySelector('[name="phone"]').closest(".oj-field");
-      var name = form.querySelector('[name="name"]').value.trim();
-      var phone = form.querySelector('[name="phone"]').value.trim();
-      var email = form.querySelector('[name="email"]').value.trim();
-      var okToContact = selectedSingle(okContact.group);
-      var ok = true;
-      setInvalid(nameField, !name); if (!name) ok = false;
-      setInvalid(phoneField, !phone); if (!phone) ok = false;
-      setInvalid(okContact.block, !okToContact); if (!okToContact) ok = false;
-      if (!ok) {
-        showStatus(status, "err", "Please complete the required fields, then tap SUBMIT.");
+      var nameInput = form.querySelector('[name="name"]');
+      var phoneInput = form.querySelector('[name="phone"]');
+      var emailInput = form.querySelector('[name="email"]');
+      var nameField = nameInput.closest(".oj-field");
+      var phoneField = phoneInput.closest(".oj-field");
+      var emailField = emailInput.closest(".oj-field");
+      var name = fieldValue(form, "name");
+      var phone = fieldValue(form, "phone");
+      var email = fieldValue(form, "email");
+      var hasContact = !!(phone || email);
+      markContactInvalid(nameField, [phoneField, emailField], name, hasContact);
+      if (!name || !hasContact) {
+        showStatus(status, "err", CONTACT_REQUIRED);
+        focusContactProblem(nameInput, phone ? phoneInput : (email ? emailInput : phoneInput), name, hasContact);
         return;
       }
       var payload = {
@@ -424,24 +480,25 @@
         name: name,
         phone: phone,
         email: email,
-        bestTime: selectedSingle(bestTime.group),
-        preferredContact: selectedSingle(preferred.group),
-        whoTheyAre: selectedSingle(who.group),
-        branch: selectedSingle(branch.group),
-        heardAbout: selectedSingle(heard.group),
-        howSoon: selectedSingle(howSoon.group),
-        safeRightNow: selectedSingle(safe.group),
+        bestTime: selectedSingle(bestTime.group) || "",
+        preferredContact: selectedSingle(preferred.group) || "",
+        whoTheyAre: selectedSingle(who.group) || "",
+        branch: selectedSingle(branch.group) || "",
+        heardAbout: selectedSingle(heard.group) || "",
+        howSoon: selectedSingle(howSoon.group) || "",
+        safeRightNow: selectedSingle(safe.group) || "",
+        crisisCall: fieldValue(form, "crisisCall"),
         needs: selectedMulti(needs.group),
-        foodTrouble: selectedSingle(food.group),
-        abundantHarvest: selectedSingle(harvest.group),
-        housing: selectedSingle(housing.group),
-        wellness: selectedSingle(wellness.group),
-        mentor: selectedSingle(mentor.group),
+        foodTrouble: selectedSingle(food.group) || "",
+        abundantHarvest: selectedSingle(harvest.group) || "",
+        housing: selectedSingle(housing.group) || "",
+        wellness: selectedSingle(wellness.group) || "",
+        mentor: selectedSingle(mentor.group) || "",
         barriers: selectedMulti(barriers.group),
-        howOften: selectedSingle(howOften.group),
-        futureEvents: selectedSingle(future.group),
-        referredBefore: selectedSingle(referred.group),
-        okToContact: okToContact,
+        howOften: selectedSingle(howOften.group) || "",
+        futureEvents: selectedSingle(future.group) || "",
+        referredBefore: selectedSingle(referred.group) || "",
+        okToContact: selectedSingle(okContact.group) || "",
         website: honeypotValue(form)
       };
       form._lastPayload = payload;
