@@ -234,9 +234,11 @@
     if (!url) return Promise.resolve({ configured: false });
     return fetch(url, {
       method: "POST",
+      mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     }).then(function () {
+      // Apps Script replies are often opaque in the browser; a completed POST still counts as sent.
       return { configured: true, ok: true };
     });
   }
