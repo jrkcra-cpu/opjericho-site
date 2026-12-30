@@ -535,18 +535,18 @@
     color:#e0b14a;
     margin:-2px 0 6px;
   }
-  .org-logo{width:52px;height:52px;object-fit:contain;margin:0 auto 8px}
+  .org-logo{width:auto;height:58px;max-width:min(220px,100%);object-fit:contain;margin:0 auto 8px}
   .org-partners{
-    display:flex;justify-content:center;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:4px 0 10px;
+    display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:8px 0 12px;
   }
-  .org-partner{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:78px}
-  .org-partner img{width:46px;height:46px;object-fit:contain}
+  .org-partner{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:0;text-align:left}
+  .org-partner img{width:118px;height:58px;object-fit:contain;flex:none}
   .org-partner span{font-size:13px;color:#f3ead8;line-height:1.3}
-  .org-partner-line{margin:0;font-size:14.5px;color:#f3ead8}
+  .org-partner-line{margin:0;font-size:13px;line-height:1.45;color:#f3ead8}
   .org-referral{
     display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;margin-top:4px;
   }
-  .org-referral img{width:56px;height:56px;object-fit:contain;flex:none}
+  .org-referral img{width:64px;height:64px;object-fit:contain;flex:none}
   .org-referral p{margin:0 0 4px}
   .org-stack-stem{display:none;width:2px;height:18px;background:#c9a24a;margin:0 auto}
   @media (max-width:860px){
@@ -1125,7 +1125,7 @@
         <div class="org-stem" aria-hidden="true"></div>
         <div class="org-branch org-branch-3">
           <article class="org-box">
-            <img class="org-logo" src="assets/org/warrior-church.png" alt="Warrior Church logo" />
+            <img class="org-logo" src="assets/org/warrior-church.jpg" alt="Warrior Church logo" />
             <h3>Warrior Church</h3>
             <p class="org-meta">Community Center and Referral System<br />Founded 2017</p>
             <p>Shane Hawthorne, Co-Founder &amp; Operations Director</p>
@@ -1138,27 +1138,27 @@
             <h3>Partner Services</h3>
             <div class="org-partners">
               <div class="org-partner">
-                <img src="assets/org/trident.png" alt="Trident logo" />
-                <span>Trident</span>
+                <img src="assets/org/trident-training-systems.svg" alt="Trident Training Systems logo" />
+                <span>Trident Training Systems</span>
               </div>
               <div class="org-partner">
-                <img src="assets/org/condition-one.png" alt="Condition One logo" />
-                <span>Condition One</span>
+                <img src="assets/org/condition-1-combat-center.svg" alt="Condition 1 Combat Center logo" />
+                <span>Condition 1 Combat Center</span>
               </div>
               <div class="org-partner">
-                <img src="assets/org/artesian-lakes.png" alt="Artesian Lakes logo" />
-                <span>Artesian Lakes</span>
+                <img src="assets/org/the-retreat-at-artesian-lakes.jpg" alt="The Retreat at Artesian Lakes logo" />
+                <span>The Retreat at Artesian Lakes</span>
               </div>
             </div>
-            <p class="org-partner-line">Trident | Condition One | Artesian Lakes</p>
+            <p class="org-partner-line">Trident Training Systems | Condition 1 Combat Center | The Retreat at Artesian Lakes</p>
           </article>
           <div class="org-stack-stem" aria-hidden="true"></div>
           <article class="org-box org-box-dashed">
             <h3>Referral Partner</h3>
             <div class="org-referral">
-              <img src="assets/org/abundant-harvest.png" alt="Abundant Harvest Kitchen logo" />
+              <img src="assets/org/abundant-harvest-food-pantry.png" alt="Abundant Harvest Food Pantry logo" />
               <div>
-                <p>Abundant Harvest Kitchen (referrals only)</p>
+                <p>Abundant Harvest Food Pantry (referrals only)</p>
                 <p>Other referrals as needed</p>
               </div>
             </div>
